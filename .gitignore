@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.portfolio_progress.json
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.idea/
+.vscode/
