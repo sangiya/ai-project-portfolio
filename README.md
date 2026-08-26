@@ -37,8 +37,16 @@ ai_project_portfolio/
 ## Install
 
 ```bash
+# macOS / Linux
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+```powershell
+# Windows (PowerShell)
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 ```
 
@@ -59,8 +67,7 @@ ai-project-portfolio checklist --project rag-eval-dashboard
 ### Track real progress
 
 ```bash
-ai-project-portfolio track --project rag-eval-dashboard --week 1 \
-    --done --note "Loaded a 20-doc corpus"
+ai-project-portfolio track --project rag-eval-dashboard --week 1 --done --note "Loaded a 20-doc corpus"
 ai-project-portfolio progress --project rag-eval-dashboard
 ```
 
