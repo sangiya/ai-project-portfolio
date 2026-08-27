@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections.abc import Sequence
 
 from .curriculum import LEARNING_SOURCE, PHASES
@@ -70,6 +71,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
     resume = subcommands.add_parser("resume", help="generate resume bullet points")
     resume.add_argument("--project", required=True)
+
+    serve_cmd = subcommands.add_parser(
+        "serve", help="run the local web UI (requires the [web] extra)"
+    )
+    serve_cmd.add_argument("--host", default="127.0.0.1")
+    serve_cmd.add_argument("--port", type=int, default=8000)
 
     return parser
 
@@ -206,6 +213,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "resume":
         for bullet in generate_resume_bullets(get_project(args.project)):
             print(f"- {bullet}")
+        return 0
+
+    if args.command == "serve":
+        try:
+            import uvicorn
+
+            from .web import create_app
+        except ImportError:
+            print(
+                "the web UI needs the [web] extra: pip install 'ai-project-portfolio[web]'",
+                file=sys.stderr,
+            )
+            return 1
+        uvicorn.run(create_app(), host=args.host, port=args.port)
         return 0
 
     return 0

@@ -31,7 +31,8 @@ ai_project_portfolio/
 ├── progress.py                 Persisted milestone completion (ProgressTracker)
 ├── pitch.py                        Capstone -> Markdown pitch document
 ├── resume.py                           Capstone -> resume bullet points
-└── cli.py                                  Command-line entry point
+├── web.py                                  Local web UI (optional [web] extra)
+└── cli.py                                     Command-line entry point
 ```
 
 ## Install
@@ -50,9 +51,25 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
-No runtime dependencies.
+No runtime dependencies. Add `[web]` to the extras above (e.g.
+`.[dev,web]`) for the local web UI covered below.
 
 ## Usage
+
+### Web UI
+
+```bash
+ai-project-portfolio serve
+```
+
+Opens `http://127.0.0.1:8000`: pick a capstone, watch its milestone
+progress bar update as you check weeks done, browse the packaging
+checklist, get a focus-area recommendation, and render the pitch document
+or resume bullets on demand -- the same `planner.py`/`progress.py`/
+`pitch.py`/`resume.py` functions the CLI already exposes. Progress marked
+through the UI is written to a fresh scratch file per server run, never
+the CLI's default `.portfolio_progress.json`, so the demo never overwrites
+real tracked progress.
 
 ### Pick and inspect a capstone
 
@@ -118,7 +135,7 @@ the only place a capstone's story needs to change.
 ## Development
 
 ```bash
-pytest                    # 30 tests, no network required
+pytest                    # 39 tests, no network required
 ruff check src tests
 ruff format --check src tests
 mypy                      # strict
